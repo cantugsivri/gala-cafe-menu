@@ -23,8 +23,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Montserrat
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
 .hero p{position:relative;z-index:1;margin:10px 0 0;color:#6b6264;font:15px Questrial,sans-serif}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .scroll{display:flex;gap:8px;padding:10px 16px;overflow-x:auto;scrollbar-width:none;max-width:720px;margin:auto}
-nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:var(--chip);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+nav .scroll{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px 12px;max-width:720px;margin:auto}
+nav a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:38px;padding:0 6px;border-radius:19px;white-space:nowrap;background:var(--chip);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}
 nav a.on{background:var(--pink);color:#fff}
 nav a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 main{max-width:720px;margin:auto;padding:8px 20px 40px}
@@ -63,7 +63,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 20px 36px
 <script>
 {
 const M=[
-{id:"sicak",t:"Sıcak İçecekler",i:[
+{id:"sicak",t:"Sıcak İçecekler",s:"Sıcak",i:[
 ["Klasik Türk Çayı",25,"Taze demlenmiş siyah çay, ince belli bardakta.",[]],
 ["Matcha Latte",200,"Toz Japon yeşil çayı matcha, buharla ısıtılmış sütle.",["sut"]],
 ["Ihlamur",100,"Ihlamur çiçekleriyle demlenen, yumuşak içimli bitki çayı.",[]],
@@ -71,7 +71,7 @@ const M=[
 ["Adaçayı",100,"Adaçayı yapraklarıyla demlenen aromatik bitki çayı.",[]],
 ["Salep",140,"Sıcak süt ve salep, üzerine tarçın.",["sut"]],
 ["Sıcak Çikolata",100,"Kakao ve sıcak sütle hazırlanan kremsi çikolata.",["sut","soya"]]]},
-{id:"kahveler",t:"Kahveler",i:[
+{id:"kahveler",t:"Kahveler",s:"Kahveler",i:[
 ["Türk Kahvesi",75,"Cezvede pişirilen, bol köpüklü geleneksel Türk kahvesi.",[]],
 ["Duble Türk Kahvesi",150,"İki kat kahveyle, büyük fincanda Türk kahvesi.",[]],
 ["Double Espresso",125,"İki shot yoğun ve aromalı espresso.",[]],
@@ -85,7 +85,7 @@ const M=[
 ["White Chocolate Mocha",250,"Espresso, gerçek beyaz çikolata ve sıcak süt.",["sut","soya"]],
 ["Filtre Kahve",140,"Taze çekilmiş çekirdeklerden demlenen filtre kahve.",[]]],
 x:["Organik ekstra sos: Vanilya / Karamel","+30",["sut"]]},
-{id:"soguk",t:"Soğuk İçecekler",i:[
+{id:"soguk",t:"Soğuk İçecekler",s:"Soğuk",i:[
 ["Maden Suyu",60,"Doğal mineralli maden suyu.",[]],
 ["Şişe Su",25,"Doğal kaynak suyu.",[]],
 ["Meyveli Süt",50,"Meyve aromalı soğuk süt.",["sut"]],
@@ -93,7 +93,7 @@ x:["Organik ekstra sos: Vanilya / Karamel","+30",["sut"]]},
 ["Ice Tea",100,"Soğuk servis edilen aromalı çay.",[]],
 ["Ayran",50,"Soğuk servis edilen kutu ayran.",["sut"]],
 ["Meyveli Soda",60,"Meyve aromalı maden suyu.",[]]]},
-{id:"yiyecek",t:"Yiyecek",i:[
+{id:"yiyecek",t:"Yiyecek",s:"Yiyecek",i:[
 ["Karışık Tost",250,"Sucuk ve kaşar peyniri bir arada, çıtır tost ekmeğinde.",["gluten","sut"]],
 ["Kaşarlı Tost",220,"Tost ekmeğinde eriyen bol kaşar peyniri.",["gluten","sut"]],
 ["Sucuklu Tost",220,"Sucuk ve kaşar peyniri, tost ekmeğinde.",["gluten","sut"]],
@@ -106,11 +106,11 @@ soya:{t:"Soya (çikolata içeriğinde)",c:"#5f8f3a",s:'<path d="M8 19c-3-3-2-9 3
 const ico=k=>'<svg class="al" viewBox="0 0 24 24" role="img" aria-label="'+A[k].t+'" style="background:'+A[k].c+'"><title>'+A[k].t+'</title>'+A[k].s+'</svg>';
 for(const c of M)if(['sicak','soguk','yiyecek'].includes(c.id))c.i.sort((a,b)=>a[1]-b[1]);
 const nav=document.getElementById('nav'),menu=document.getElementById('menu');
-nav.innerHTML=M.map(c=>'<a href="#'+c.id+'" data-id="'+c.id+'">'+c.t+'</a>').join('');
+nav.innerHTML=M.map(c=>'<a href="#'+c.id+'" data-id="'+c.id+'">'+c.s+'</a>').join('');
 menu.innerHTML=M.map(c=>'<section id="'+c.id+'"><h2>'+c.t+'</h2><ul>'+c.i.map(([n,p,d,al])=>'<li><div class="r"><span class="n">'+n+(al.length?' <span class="als">'+al.map(ico).join('')+'</span>':'')+'</span><span class="d"></span><span class="p">'+p+'<small>₺</small></span></div><p class="desc">'+d.replace('Selçuk Hoca öneriyor;','<b class="rec">Selçuk Hoca öneriyor;</b>')+'</p></li>').join('')+'</ul>'+(c.note?'<p class="extra"><span>'+c.note+'</span></p>':'')+(c.x?'<p class="extra"><span>'+c.x[0]+' <span class="als">'+c.x[2].map(ico).join('')+'</span></span><b>'+c.x[1]+' ₺</b></p>':'')+'</section>').join('')+'<section id="alerjen" class="legend"><h3>Alerjen bilgisi</h3><ul>'+Object.keys(A).map(k=>'<li>'+ico(k)+'<span>'+A[k].t+'</span></li>').join('')+'</ul><p>Gıda alerjiniz varsa lütfen siparişinizi verirken bize bildirin.</p></section>';
 const links=[...nav.querySelectorAll('a')],secs=[...document.querySelectorAll('section:not(.legend)')];
 let lock=0;
-const setOn=id=>{for(const l of links){const on=l.dataset.id===id;l.classList.toggle('on',on);if(on)nav.scrollTo({left:l.offsetLeft-16,behavior:'smooth'})}};
+const setOn=id=>{for(const l of links){const on=l.dataset.id===id;l.classList.toggle('on',on);}};
 nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();setOn(a.dataset.id);lock=Date.now()+900;document.getElementById(a.dataset.id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 const spy=()=>{if(Date.now()<lock)return;let cur=secs[0].id;for(const s of secs)if(s.getBoundingClientRect().top<=120)cur=s.id;if((innerHeight+scrollY)>=document.documentElement.scrollHeight-4)cur=secs[secs.length-1].id;if(!document.querySelector('nav a.on[data-id="'+cur+'"]'))setOn(cur)};
 addEventListener('scroll',spy,{passive:true});
