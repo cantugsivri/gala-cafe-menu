@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gala Cafe Menü</title>
 <meta name="description" content="Gala Cafe menüsü: sıcak ve soğuk içecekler, kahveler ve tostlar.">
@@ -14,11 +15,11 @@
    PICTURE: üstte büyük Gala Cafe logosu, kenarda kurdele kıvrımları
    COLOUR and TYPE: beyaz zemin, mürekkep siyah, pembe #e2187d vurgu, turkuaz #4aaec2 destek; Questrial başlık, Montserrat metin
    LAYOUT: tek sütun telefon menüsü, yapışkan kategori şeridi, fiyatlar sağa hizalı */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141213);--ink:light-dark(#1f1b1b,#f3eeee);--mute:light-dark(#6b6264,#b5abad);--line:light-dark(#ece4e6,#2e292a);--pink:#e2187d;--teal:#4aaec2;--chip:light-dark(#fbeef4,#2a1a22)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fbf5ec;--ink:#1f1b1b;--mute:#6b6264;--line:#ebe0d3;--pink:#e2187d;--teal:#4aaec2;--chip:#f6e4e6}
+
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
-.hero{position:relative;background:#fff;padding:28px 20px 22px;text-align:center;overflow:hidden}
+.hero{position:relative;background:var(--bg);padding:28px 20px 22px;text-align:center;overflow:hidden}
 .hero img{width:min(300px,72vw);height:auto;position:relative;z-index:1}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
 .hero p{position:relative;z-index:1;margin:10px 0 0;color:#6b6264;font:15px Questrial,sans-serif}
